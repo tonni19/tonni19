@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="90" height="90" role="img" aria-label="appledhd">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABiUlEQVR42u2XMUvDQBTH/1e6Sz+GIJQuHRoiJGTo0Eno7ubkdJOQ0Uno1KlbPoGTQ9CQQo4sKkil4O43yAeQOujJJbxcLjlpEXxjcu//47137z2O4dsC93yHPVgiIgYATEI3b+t9cDE89pCIiLF9QlV4DweyfzAAQKQ5RJpbi+t0aiMu4swKLtIcRZzV/u/rnCXc9R0AwHjkaWGPL2sjaCNYWhOw7Tkt+Gh6Cs5D4OG+dZo5DwEAi8V1O7B0tDWdTs8mXaZGabbuYyp9upQapVqkOZkeHYyqJ6WhdgcA/CwJ2bOqU5dI6mostVzf0S8JW2iThlGNXd8ppcn23N/cTkWcNY7FziOTbbbYDU/IZTG7ufq6rdO8dHOrvo0RU7WRjqZ1U89SUFWnX/1BTZlqD6rR1X3XQbWp5jwstUOdoG5nt5rVcqfaLgvVV9XURiwPjkcenp+2neEU0OhWDyZzxO8fnaCDyRzoAr5bBQBurYbE5SrA7CKhwYmIyNfE8vXst15L9BPmUI+2TzSttbChLJVcAAAAAElFTkSuQmCC" x="0" y="0" width="90" height="90" style="image-rendering:pixelated" preserveAspectRatio="none"/>
+</svg>

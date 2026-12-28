@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="90" height="90" role="img" aria-label="shetu">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABgUlEQVR42mNkgAIX24T/DHQAew4vYGRgYGBghFl68fp+etjLoK/pyLDn8AJGRnpaimw5CzUMWmxsjVU89uxRnHqYaGUpTA6XPBM9ghab5SzU8h0xepGDnoXWFpIdx7SwlKDFtLKU5MS13CcOhY3OJyU7wQsQw+hShvNLu7H6GJuh2xrTGbzqZ2I1NHLLIqwWw+zQ13RE9bFhdCleXyIDr/qZDNsa03GGDDZL8QY1sgJclhJjOSEPseBSCAt2mMG4ghWX5TBxbJaiWHx+aTeKIhgbZiEhBxDjU+Q0RFSqrtXfxHB8nTftshN6qkYGlkFbKbIc3WyU+hg9aCRVVCjy1fM7d7BajpKd8MUHtXyJbAcLMRqIyTLoKRpXosWZuHD59PLpiRg0NjFiPIIRx/hcTqyvidGjr+nIQLCxR0q+JTZ6MMpqUg2gRA8LsQbhKvqITSMkWRwRm4nE+0KUgepIelYsnk56QwDVUvIAPjOY9hxewKiv6Uh1S3GZBe/CDFSnDQB3osOCj31SJQAAAABJRU5ErkJggg==" x="0" y="0" width="90" height="90" style="image-rendering:pixelated" preserveAspectRatio="none"/>
+</svg>

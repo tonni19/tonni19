@@ -23,10 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fontTools.misc.transform import Transform
-from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -45,14 +43,20 @@ GREYS = ["#0d1117", "#272c33", "#565d65", "#98a0a6", "#e6ebec"]
 INK, SOFT, DIM, LINE, RED = GREYS[4], GREYS[3], GREYS[2], GREYS[1], "#ff2b3d"
 FRINGE = "#46d9ff"
 
-# Tool logos in the shape of a cat's head: "." is a gap, "e" an eye, "h" the heart.
-HEAD = ["X.......X", "XX.....XX", "XXXXXXXXX", "XXeXXXeXX", ".XXXhXXX.", "...XXX..."]
-TOOLS = """figma godotengine
-aseprite krita blender unity
-python pytorch scikitlearn numpy pandas jupyter googlecolab kaggle latex
-typescript javascript nextdotjs astro tailwindcss html5 css
-c cplusplus php mysql supabase capacitor
-unrealengine git github""".split()
+# Tools by row: logo file, name (read out by screen readers), tile colour and logo colour.
+TOOLS = [[("figma", "Figma", "#d9583c", "w"), ("aseprite", "Aseprite", "#66708a", "w"), ("krita", "Krita", "#b05aa8", "w"),
+          ("blender", "Blender", "#d97b2b", "w"), ("godotengine", "Godot", "#4583b0", "w"), ("unity", "Unity", "#262833", "w"),
+          ("unrealengine", "Unreal Engine", "#262833", "w"), ("c", "C", "#5a6fb0", "w"), ("cplusplus", "C++", "#2f6299", "w"),
+          ("php", "PHP", "#6c74aa", "w")],
+         [("python", "Python", "#3b75a8", "w"), ("pytorch", "PyTorch", "#d9502f", "w"), ("scikitlearn", "scikit-learn", "#262833", "#e8953f"),
+          ("numpy", "NumPy", "#262833", "#63aee0"), ("pandas", "pandas", "#4a3a86", "w"), ("jupyter", "Jupyter", "#d9722c", "w"),
+          ("googlecolab", "Google Colab", "#262833", "#eda233"), ("kaggle", "Kaggle", "#2f9cc4", "w"), ("latex", "LaTeX", "#1f7d78", "w"),
+          ("mysql", "MySQL", "#3f718f", "w"), ("supabase", "Supabase", "#262833", "#4fc58d")],
+         [("html5", "HTML", "#cf5232", "w"), ("css", "CSS", "#6b4aa3", "w"), ("javascript", "JavaScript", "#e0ca4c", "k"),
+          ("typescript", "TypeScript", "#3a72b8", "w"), ("nextdotjs", "Next.js", "#262833", "w"), ("astro", "Astro", "#262833", "#d98af0"),
+          ("tailwindcss", "Tailwind CSS", "#262833", "#46bdd0"), ("capacitor", "Capacitor", "#3f93d6", "w"),
+          ("git", "Git", "#d6543a", "w"), ("github", "GitHub", "#262833", "w")]]
+FULL = ("javascript", "typescript", "css")  # logos that are already a filled square
 
 CAT_HALF = """
 ..W.........
@@ -140,7 +144,104 @@ WWWWWWWWWWWWWWWW
 WWWW.WWWWWW.WWWW
 .WWWW......WWWW.
 ..WW........WW.."""}
-TITLES = {"about": "About me", "socials": "Socials", "tools": "Tools", "activity": "Activity"}
+# Left halves of four monster heads; the right half is a mirror image.
+HEADS = {"appledhd": ("""
+...WW........
+...WPW.......
+...WPPW..HHHH
+...WPPWHHHHHH
+...WWHHHHHHHH
+...HHHHHHHHHH
+..HHHHHHHHHHH
+..HHHHHHHHWHH
+.WHHHHHWWWWHW
+WWHHHWWWWWWWW
+WWHHWWWWWWWWW
+WWHHWWWKKWWWW
+WWHHWWWKKWWWW
+WWHHWWWKKWWWN
+WWHHWCWWWWWWK
+.WHHWWWKWWWWK
+..HHWWWWKKKKW
+..HHHWWWWWWWW
+...HHHWWWWWWW
+.....HGGGGGGG
+.....SSSSSSSS
+....UUUUUUUUU
+....SSSSSSSSS""", dict(H="#4b4560", P="#c98aa6", N="#c98aa6", C="#d9a3b8", S="#5c7fb5", U="#c9ad63")),
+         "memory": ("""
+.........YYYY
+.......YYYYYY
+..D...YYYYYYY
+..DD.YYYYYYYY
+...DYYYYYYYYY
+....YYYYYYYYY
+.DD.YYYYYYYYY
+..DDYKKKKKKYY
+...YKLLLLLLKK
+...YKLLKKLLKY
+...YKLLKKLLKY
+.DDYKLLLLLLKY
+..DYYKKKKKKYY
+...YYYYYYYYYY
+...YYYYYYYYDY
+...YYYYYYYYYY
+....YKYYYYYYY
+....YYKKKKKKK
+.....YYYYYYTT
+......DDDDDDD
+....WWWWDDDDD
+...WWWWWWDDDD
+..WWWWWWWWDDD""", dict(Y="#cdb054", D="#9a7c3c", L="#e6ebec", T="#e6ebec")),
+         "shetu": ("""
+.........RRRR
+.......RRRRRR
+......RRRRRRR
+.....RRRRRRRR
+.....RRRRBRRB
+F....RRBBBBBB
+FF...RBBBBBBB
+FFF..BBBBBBBB
+FFFF.BKKBBBBB
+.FFFFBBBKKBBB
+.FFFFBBYYKBBB
+..FFFBBYKYBBB
+.FFFFBBBBBBBB
+FFFF.BBBBBBBB
+FFF..BBKKKKKK
+FF...BBKTKTKT
+.....BBBKKKKK
+......BBBBBBB
+.......BBBBBB
+........DDDDD
+.....AAAAAAAA
+....AAAAAAAAA
+...AAAAAAAAAA""", dict(R="#b8475a", B="#5f93b8", F="#466f94", D="#466f94", Y="#dcc26a", T="#e8dfb0", A="#6d7188")),
+         "nestly": ("""
+.......HH....
+.......HHH...
+........HHWWW
+......WWWWWWW
+.....WWWWWWWW
+....WWWWWWWWW
+...WWWWWWWWWW
+..WWWWWWWWWWW
+.WWWGWWWWWWWW
+.WWGWWWKKKWWW
+WWWGWWWKEEWWW
+WWWGWWWKEEWWW
+WWWGWWWWWWWWW
+WWWGGWWWWWWNN
+WWW.GWWWWWWWN
+WWW..WWWWWWWK
+WWW..WWWWKWWK
+.WW...WWWWKKW
+.......WWWWWW
+........GGGGG
+.....PPPPPPPP
+....PPPPPPPPP
+...PPPPPPPWWP""", dict(H="#c9b98a", E="#a8475a", N="#4b4560", P="#7d5fa8"))}
+TITLES = {"about": "About me", "socials": "Socials", "work": "Selected work", "tools": "Tools", "activity": "Activity"}
 
 NEON = {"pink": "#a8658c", "cyan": "#6a93ad", "yellow": "#b89a62", "violet": "#7d74ab"}
 CAVE = ["#0d1117", "#17142f", "#2c1f56", "#54308a", "#a24bb0"]
@@ -183,7 +284,6 @@ HHSCSSSM
 KID_COLOURS = {"H": "#4a3446", "S": "#d3b487", "E": "#3a2a38", "C": "#c98f78", "M": "#8f5a58",
                "B": "#4c5c94", "P": "#9c5a80", "A": "#3a4775", "Q": "#784463", "D": "#322e4a", "O": "#5f4238"}
 # One colour per kind of tool, row by row as in TOOLS.
-TOOL_ROWS = ["pink", "pink", "cyan", "violet", "yellow", "pink"]
 PAW = """
 ..WW.WW..
 ..WW.WW..
@@ -658,19 +758,23 @@ def waves():
     return svg(1280, 64, "", body, css, defs)
 
 
+def frame(n, edge, fill=None):
+    """An empty square tile with notched pixel corners."""
+    img = Image.new("RGBA", (n, n))
+    d = ImageDraw.Draw(img)
+    if fill:
+        d.rectangle((1, 1, n - 2, n - 2), fill=fill)
+    for line in ((2, 0, n - 3, 0), (2, n - 1, n - 3, n - 1), (0, 2, 0, n - 3), (n - 1, 2, n - 1, n - 3)):
+        d.line(line, fill=edge)
+    d.point([(1, 1), (n - 2, 1), (1, n - 2), (n - 2, n - 2)], fill=edge)
+    return img
+
+
 def link(name, turn):
     """One social icon on a small tile. The three light up one after another."""
     rows, n, px = LINKS[name].strip("\n").split("\n"), 28, 3
     w, h = len(rows[0]), len(rows)
-    img, light = Image.new("RGBA", (n, n)), Image.new("RGBA", (n, n))
-    draw = ImageDraw.Draw(img)
-    draw.rectangle((1, 1, n - 2, n - 2), fill="#15141f")
-    for d, edge in ((draw, "#443d60"), (ImageDraw.Draw(light), "#a79fc4")):
-        d.line((2, 0, n - 3, 0), fill=edge)
-        d.line((2, n - 1, n - 3, n - 1), fill=edge)
-        d.line((0, 2, 0, n - 3), fill=edge)
-        d.line((n - 1, 2, n - 1, n - 3), fill=edge)
-        d.point([(1, 1), (n - 2, 1), (1, n - 2), (n - 2, n - 2)], fill=edge)
+    img, light = frame(n, "#443d60", "#15141f"), frame(n, "#a79fc4")
     tones, x0, y0 = shade("#b9b3c9", w, h), (n - w) // 2, (n - h) // 2
     for y, row in enumerate(rows):
         for x, c in enumerate(row):
@@ -680,6 +784,25 @@ def link(name, turn):
     css = (f".turn{{opacity:0;animation:turn 9s ease-in-out {turn * 1.2}s infinite}}\n"
            "@keyframes turn{0%,32%,100%{opacity:0}13%,19%{opacity:1}}\n")
     return svg(n * px, n * px, name.title(), tag(img, 0, 0, px) + f'<g class="turn">{tag(light, 0, 0, px)}</g>', css, lines=False, ground=False)
+
+
+def head(name):
+    """A monster's portrait for one project."""
+    grid, colours = HEADS[name]
+    colours = {"W": BONE, "G": "#a49db8", "K": "#15141f", **colours}
+    n, px = 30, 3
+    img = frame(n, "#443d60", "#15141f")
+    for y, half in enumerate(grid.strip("\n").split("\n")):
+        for x, c in enumerate(half + half[::-1]):
+            if c != ".":
+                img.putpixel((x + 2, y + 6), (*bytes.fromhex(colours[c][1:]), 255))
+    if name == "shetu":  # the parts that are not symmetrical: eyepatch, its strap and a ponytail
+        d = ImageDraw.Draw(img)
+        d.rectangle((17, 14, 21, 17), fill=colours["K"])
+        d.point([(16, 13), (15, 12), (14, 11), (22, 13), (22, 12)], fill=colours["K"])
+        for box in ((17, 3, 22, 3), (17, 6, 22, 8), (16, 4, 24, 4), (16, 5, 25, 5), (21, 6, 26, 7), (23, 8, 26, 9), (24, 10, 26, 10)):
+            d.rectangle(box, fill=colours["R"])
+    return svg(n * px, n * px, name, tag(img, 0, 0, px), lines=False, ground=False)
 
 
 def heading(text, title):
@@ -699,64 +822,28 @@ def about(body):
     return svg(1280, 232, " ".join([*ABOUT, ABOUT_END]), lines + end, css, lines=False)
 
 
-def logo(name, size=26, ss=10):
-    """Rasterises a one-path logo and posterises it to a few greys."""
-    d = re.search(r'\bd="([^"]+)"', fetch(f"{LOGOS}{name}.svg").read_text("utf-8"))[1]
-    pen = RecordingPen()
-    parse_path(d, pen)
-    k, full = size * ss / 24, Image.new("1", (size * ss, size * ss))
-    points = []
-
-    def close():
-        nonlocal full
-        if len(points) > 2:
-            part = Image.new("1", full.size)
-            ImageDraw.Draw(part).polygon([(x * k, y * k) for x, y in points], fill=1)
-            full = ImageChops.logical_xor(full, part)
-        points.clear()
-
-    for op, args in pen.value:
-        if op == "moveTo":
-            close()
-            points.append(args[0])
-        elif op == "lineTo":
-            points.append(args[0])
-        elif op in ("curveTo", "qCurveTo"):
-            hull = [points[-1], *args]
-            for i in range(1, 11):
-                pts, t = hull, i / 10
-                while len(pts) > 1:
-                    pts = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(pts, pts[1:])]
-                points.append(pts[0])
-    close()
-    return full.convert("L").resize((size, size), Image.BOX)
-
-
 def stack():
-    px, cell, tile, icon = 3, 34, 30, 26
-    w, h = 1280, len(HEAD) * cell * px + 40
-    sheet = Image.new("RGB", (9 * cell, len(HEAD) * cell), GREYS[0])
-    draw, names, hearts = ImageDraw.Draw(sheet), iter(TOOLS), ""
-    x0, y0 = (w - 9 * cell * px + (cell - tile) * px) // 2, 26
-    for r, row in enumerate(HEAD):
-        for c, kind in enumerate(row):
-            x, y = c * cell, r * cell
-            if kind == "X":
-                draw.rectangle((x + 1, y, x + tile - 2, y + tile - 1), fill="#171a24")
-                draw.rectangle((x, y + 1, x + tile - 1, y + tile - 2), fill="#171a24")
-                draw.line((x + 1, y, x + tile - 2, y), fill="#2f2d42")
-                draw.line((x + 1, y + tile - 1, x + tile - 2, y + tile - 1), fill="#10131b")
-                name = next(names)
-                art = logo(name, icon).point(lambda v: round(v / 255 * 4) * 63)
-                sheet.paste(shade(NEON[TOOL_ROWS[r]] if name not in ("git", "github") else BONE, *art.size), (x + 2, y + 2), art)
-            elif kind == "e":
-                hearts += (f'<g class="blink" style="transform-origin:0 {y0 + (y + 15) * px}px" shape-rendering="crispEdges">'
-                           f'<path fill="{NEON["yellow"]}" d="M{x0 + (x + 11) * px} {y0 + (y + 3) * px}h24v6h6v60h-6v6h-24v-6h-6v-60h6z"/>'
-                           f'<path fill="{GREYS[0]}" d="M{x0 + (x + 14) * px - 3} {y0 + (y + 7) * px}h12v48h-12z"/></g>')
-            elif kind == "h":
-                hearts += f'<g class="beat">{pixels(HEART, 6, x0 + (x + 6) * px, y0 + (y + 7) * px, W=RED)}</g>'
-    css = ".blink{animation:blink 6s steps(1) infinite}\n@keyframes blink{0%,96%,100%{transform:none}96.5%{transform:scaleY(.12)}}\n"
-    return svg(w, h, "Tools: " + ", ".join(TOOLS), tag(sheet, x0, y0, px) + hearts, css, lines=False)
+    """Every tool as a solid tile in its brand's colour, packed close together."""
+    box, gap = 100, 12
+    out = ""
+    for r, row in enumerate(TOOLS):
+        x0 = (1280 - len(row) * (box + gap) + gap) // 2
+        for c, (file, name, colour, mark) in enumerate(row):
+            x, y = x0 + c * (box + gap), 8 + r * (box + gap)
+            d = re.search(r'\bd="([^"]+)"', fetch(f"{LOGOS}{file}.svg").read_text("utf-8"))[1]
+            mark = {"w": "#f3f0f8", "k": "#1c1b22"}.get(mark, mark)
+            notch = f"M{x + 8} {y}h{box - 16}v4h4v4h4v{box - 16}h-4v4h-4v4h-{box - 16}v-4h-4v-4h-4v-{box - 16}h4v-4h4z"
+            if file in FULL:  # the letters are holes in the square, so let the letter colour show through
+                out += (f'<clipPath id="{file}"><path d="{notch}"/></clipPath><path fill="{colour}" d="{notch}"/>'
+                        f'<rect x="{x + 5}" y="{y + 5}" width="{box - 10}" height="{box - 10}" fill="{mark}"/>'
+                        f'<g clip-path="url(#{file})"><path fill="{colour}" transform="translate({x} {y}) scale({box / 24:.4f})" d="{d}"/></g>')
+            else:
+                size = 76 if file in ("kaggle", "mysql", "php", "scikitlearn") else 64
+                edge = (box - size) / 2
+                out += (f'<path fill="{colour}" d="{notch}"/><path fill="{mark}" '
+                        f'transform="translate({x + edge:g} {y + edge:g}) scale({size / 24:.4f})" d="{d}"/>')
+    names = ", ".join(tool[1] for row in TOOLS for tool in row)
+    return svg(1280, 4 + len(TOOLS) * (box + gap), f"Tools: {names}", out, lines=False)
 
 
 def numbers():
@@ -862,11 +949,12 @@ def avatar():
 def main():
     OUT.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
-        list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for n in TOOLS]))
+        list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for row in TOOLS for n, *_ in row]))
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES)
     langs, days = numbers()
     pictures = {"about": about(body), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
                 "activity": activity(days), "battle": battle(title, body), **{f"link-{n}": link(n, i) for i, n in enumerate(LINKS)},
+                **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
     for name, text in pictures.items():
         (OUT / f"{name}.svg").write_text(text, "utf-8")
