@@ -241,7 +241,7 @@ WWW..WWWWKWWK
 .....PPPPPPPP
 ....PPPPPPPPP
 ...PPPPPPPWWP""", dict(H="#c9b98a", E="#a8475a", N="#4b4560", P="#7d5fa8"))}
-TITLES = {"about": "About me", "socials": "Socials", "work": "Selected work", "tools": "Tools", "activity": "Activity"}
+TITLES = {"work": "Selected work", "tools": "Tools", "activity": "Activity"}
 
 NEON = {"pink": "#a8658c", "cyan": "#6a93ad", "yellow": "#b89a62", "violet": "#7d74ab"}
 CAVE = ["#0d1117", "#17142f", "#2c1f56", "#54308a", "#a24bb0"]
@@ -846,10 +846,10 @@ def heading(text, title):
 
 
 def about(body):
-    lines = "".join(body(line, 48, 640, 52 + i * 62, BONE, "middle") for i, line in enumerate(ABOUT))
-    end = f'<g class="rest">{body(ABOUT_END, 40, 640, 206, SHADE, "middle")}</g>'
+    lines = "".join(body(line, 48, 540, 44 + i * 56, BONE, "middle") for i, line in enumerate(ABOUT))
+    end = f'<g class="rest">{body(ABOUT_END, 40, 540, 170, SHADE, "middle")}</g>'
     css = ".rest{animation:rest 6s ease-in-out infinite}\n@keyframes rest{0%,100%{opacity:1}50%{opacity:.4}}\n"
-    return svg(1280, 232, " ".join([*ABOUT, ABOUT_END]), lines + end, css, lines=False)
+    return svg(1080, 196, " ".join([*ABOUT, ABOUT_END]), lines + end, css, lines=False)
 
 
 def stack():
@@ -1050,7 +1050,7 @@ def main():
         list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for row in TOOLS for n, *_ in row]))
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES)
     langs, days = numbers()
-    pictures = {"about": about(body), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
+    pictures = {"about-me": about(body), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
                 "cat-walk": activity(days), "battle": battle(title, body), **{f"link-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
