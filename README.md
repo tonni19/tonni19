@@ -25,3 +25,4 @@
 <img src="assets/activity.svg" width="100%" alt="Contribution graph for the last year with a cat walking along it">
 
 <img src="assets/battle.svg" width="100%" alt="A skeleton attacks with bones and skull-shaped blasters while a heart dodges in the box. Fight, act, item, mercy.">
+
