@@ -1051,7 +1051,7 @@ def main():
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES)
     langs, days = numbers()
     pictures = {"about": about(body), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
-                "activity": activity(days), "battle": battle(title, body), **{f"link-{n}": link(n, i) for i, n in enumerate(LINKS)},
+                "cat-walk": activity(days), "battle": battle(title, body), **{f"link-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
     for name, text in pictures.items():
