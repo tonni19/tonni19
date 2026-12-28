@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" width="480" height="40" role="img" aria-label="Activity">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<path fill="#7d74ab" d="M160 27.5V15H162.5V12.5H165V10H172.5V12.5H175V15H177.5V27.5H172.5V22.5H165V27.5ZM165 20H172.5V15H170V12.5H167.5V15H165ZM182.5 27.5V25H180V17.5H182.5V15H197.5V17.5H185V25H197.5V27.5ZM207.5 27.5V17.5H202.5V15H207.5V10H212.5V15H217.5V17.5H212.5V27.5ZM227.5 12.5V10H232.5V12.5ZM222.5 27.5V25H227.5V17.5H225V15H232.5V25H237.5V27.5ZM247.5 27.5V25H245V22.5H242.5V15H247.5V22.5H252.5V15H257.5V22.5H255V25H252.5V27.5ZM267.5 12.5V10H272.5V12.5ZM262.5 27.5V25H267.5V17.5H265V15H272.5V25H277.5V27.5ZM287.5 27.5V17.5H282.5V15H287.5V10H292.5V15H297.5V17.5H292.5V27.5ZM302.5 30V27.5H312.5V25H302.5V22.5H300V15H305V22.5H312.5V15H317.5V27.5H315V30Z"/><g fill="#7d74ab" shape-rendering="crispEdges"><rect x="136" y="18" width="4" height="4" opacity="0.80"/><rect x="124" y="18" width="4" height="4" opacity="0.71"/><rect x="112" y="18" width="4" height="4" opacity="0.62"/><rect x="100" y="18" width="4" height="4" opacity="0.53"/><rect x="88" y="18" width="4" height="4" opacity="0.44"/><rect x="76" y="18" width="4" height="4" opacity="0.36"/><rect x="64" y="18" width="4" height="4" opacity="0.27"/><rect x="52" y="18" width="4" height="4" opacity="0.18"/><rect x="40" y="18" width="4" height="4" opacity="0.09"/><rect x="340" y="18" width="4" height="4" opacity="0.80"/><rect x="352" y="18" width="4" height="4" opacity="0.71"/><rect x="364" y="18" width="4" height="4" opacity="0.62"/><rect x="376" y="18" width="4" height="4" opacity="0.53"/><rect x="388" y="18" width="4" height="4" opacity="0.44"/><rect x="400" y="18" width="4" height="4" opacity="0.36"/><rect x="412" y="18" width="4" height="4" opacity="0.27"/><rect x="424" y="18" width="4" height="4" opacity="0.18"/><rect x="436" y="18" width="4" height="4" opacity="0.09"/></g>
+</svg>

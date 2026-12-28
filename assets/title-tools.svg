@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" width="480" height="40" role="img" aria-label="Tools">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<path fill="#7d74ab" d="M197.5 27.5V12.5H192.5V10H207.5V12.5H202.5V27.5ZM212.5 27.5V25H210V17.5H212.5V15H225V17.5H227.5V25H225V27.5ZM215 25H222.5V17.5H215ZM232.5 27.5V25H230V17.5H232.5V15H245V17.5H247.5V25H245V27.5ZM235 25H242.5V17.5H235ZM252.5 27.5V25H257.5V12.5H255V10H262.5V25H267.5V27.5ZM270 27.5V25H282.5V22.5H272.5V20H270V17.5H272.5V15H285V17.5H275V20H285V22.5H287.5V25H285V27.5Z"/><g fill="#7d74ab" shape-rendering="crispEdges"><rect x="166" y="18" width="4" height="4" opacity="0.80"/><rect x="154" y="18" width="4" height="4" opacity="0.71"/><rect x="142" y="18" width="4" height="4" opacity="0.62"/><rect x="130" y="18" width="4" height="4" opacity="0.53"/><rect x="118" y="18" width="4" height="4" opacity="0.44"/><rect x="106" y="18" width="4" height="4" opacity="0.36"/><rect x="94" y="18" width="4" height="4" opacity="0.27"/><rect x="82" y="18" width="4" height="4" opacity="0.18"/><rect x="70" y="18" width="4" height="4" opacity="0.09"/><rect x="310" y="18" width="4" height="4" opacity="0.80"/><rect x="322" y="18" width="4" height="4" opacity="0.71"/><rect x="334" y="18" width="4" height="4" opacity="0.62"/><rect x="346" y="18" width="4" height="4" opacity="0.53"/><rect x="358" y="18" width="4" height="4" opacity="0.44"/><rect x="370" y="18" width="4" height="4" opacity="0.36"/><rect x="382" y="18" width="4" height="4" opacity="0.27"/><rect x="394" y="18" width="4" height="4" opacity="0.18"/><rect x="406" y="18" width="4" height="4" opacity="0.09"/></g>
+</svg>

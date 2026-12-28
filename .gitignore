@@ -1,0 +1,6 @@
+.cache/
+.cursor/
+__pycache__/
+preview*.html
+*.mp4
+profile-picture.png

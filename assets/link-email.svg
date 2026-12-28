@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Email">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+.turn{opacity:0;animation:turn 9s ease-in-out 1.2s infinite}
+@keyframes turn{0%,32%,100%{opacity:0}13%,19%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAABIUlEQVR42u2WMQrCMBSG/0hP4CIewak4ODoIFTxBpw72BoXSU4jgDdIhU04gNODQ0UE6eQRx8Qq6+CS1NNqIBaX/8shL8778pOGF4S5vurzii1J5ygCAEaw47r7JgzuaQeUpY23AdGgPLasD/j7QMU1mW2VVdL7wmjvMtsq40AQzbbQWeD5dStDz6fIyzhceBJd2ZzgY9ktQGtfFIPQhuHyMrRxSFFwanRJMz3/8lwouEYR+Ja/DProWh2JfilSYoIdijyD0EUcJgtCvfN/4WozdySPqLnQo5eIowXqzguASY3dihDqvHK43K8RRUioSR0nFDTmlOaszJNi7IqcmGfthE9jzRuv6oWOzsOsWHfDPgSpPmTuatfImVXnKWNtP/RtI37CCXsE74AAAAABJRU5ErkJggg==" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/><g class="turn"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAApUlEQVR42u3WwQ2AIAwAQNowhgP4cgIX8elkPl3ECXgxAHvgRxJMEFqCTTT0WSJHpQFAXbFvh1cvxrLOoKSwmyGBxSgq4ejg90GdG7TGVXXwOA3ArtAa53Mf5rDcQrFUIQctYaQ9pKIUjNw0JZSKsbr0CeVgLDBMHKOpXBMwriIAqVwTMPXLrHE+laOg2KLzOCi2wqiorj2i+m3Rwf+C4g9hkH7qn18nft5eGBoSAAAAAElFTkSuQmCC" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/></g>
+</svg>

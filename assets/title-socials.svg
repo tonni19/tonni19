@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" width="480" height="40" role="img" aria-label="Socials">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<path fill="#7d74ab" d="M172.5 27.5V25H170V22.5H175V25H182.5V20H172.5V17.5H170V12.5H172.5V10H185V12.5H187.5V15H182.5V12.5H175V17.5H185V20H187.5V25H185V27.5ZM192.5 27.5V25H190V17.5H192.5V15H205V17.5H207.5V25H205V27.5ZM195 25H202.5V17.5H195ZM212.5 27.5V25H210V17.5H212.5V15H227.5V17.5H215V25H227.5V27.5ZM237.5 12.5V10H242.5V12.5ZM232.5 27.5V25H237.5V17.5H235V15H242.5V25H247.5V27.5ZM252.5 27.5V25H250V22.5H252.5V20H262.5V17.5H252.5V15H265V17.5H267.5V27.5ZM255 25H262.5V22.5H255ZM272.5 27.5V25H277.5V12.5H275V10H282.5V25H287.5V27.5ZM290 27.5V25H302.5V22.5H292.5V20H290V17.5H292.5V15H305V17.5H295V20H305V22.5H307.5V25H305V27.5Z"/><g fill="#7d74ab" shape-rendering="crispEdges"><rect x="146" y="18" width="4" height="4" opacity="0.80"/><rect x="134" y="18" width="4" height="4" opacity="0.71"/><rect x="122" y="18" width="4" height="4" opacity="0.62"/><rect x="110" y="18" width="4" height="4" opacity="0.53"/><rect x="98" y="18" width="4" height="4" opacity="0.44"/><rect x="86" y="18" width="4" height="4" opacity="0.36"/><rect x="74" y="18" width="4" height="4" opacity="0.27"/><rect x="62" y="18" width="4" height="4" opacity="0.18"/><rect x="50" y="18" width="4" height="4" opacity="0.09"/><rect x="330" y="18" width="4" height="4" opacity="0.80"/><rect x="342" y="18" width="4" height="4" opacity="0.71"/><rect x="354" y="18" width="4" height="4" opacity="0.62"/><rect x="366" y="18" width="4" height="4" opacity="0.53"/><rect x="378" y="18" width="4" height="4" opacity="0.44"/><rect x="390" y="18" width="4" height="4" opacity="0.36"/><rect x="402" y="18" width="4" height="4" opacity="0.27"/><rect x="414" y="18" width="4" height="4" opacity="0.18"/><rect x="426" y="18" width="4" height="4" opacity="0.09"/></g>
+</svg>

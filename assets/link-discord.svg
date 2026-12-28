@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Discord">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+.turn{opacity:0;animation:turn 9s ease-in-out 2.4s infinite}
+@keyframes turn{0%,32%,100%{opacity:0}13%,19%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAABIUlEQVR42mNkgAIX24T/DDQEew4vYGRgYGBghFl28fp+WtrHoK/pyLDn8AJGRnpYhmwpEwOdwaiFVAcsxCjavWMPnO3q4UK0HFkWIhuIjY8uR8hSJkKWvXz+joGBgYFoesn8VZTFobikEMPL5+8YxCWFiOaTHaQwV8MMRXcELj5ZFsKCRlxSCCVekIOZgYGBISYxDEWPuKQQw5L5q1DESQpSdJcT8gkh+cGTD89fPM1gqG/KcP7iaYYl81eh8JHp4oJSOB9ZH8k+xGY4KTTJFiK7GDlxoIufv3iaoXdCN4Y4yUHaO6GbobigFCUF4kp56MHaO6GbvESDrBGXZTB1xFjGwMDAMFrjj1o4BCzcc3gBo76mI11S6J7DCxgZ6d3UBwDmC8Rdn8iEwgAAAABJRU5ErkJggg==" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/><g class="turn"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAlElEQVR42mNkgILl84/8Z6AhiEy0YWSgl2UodtDDMmRLmRjoDEYtpDpgIUbRjUtP4AlLQ0+GkVg5sixENhAbH12OkKVMpFhGamiMJhqiEgp6kGGTwxeXo/mQqKwwPIo2fBmamBKGYJBq6MkwIgcXvpSHL+WS5ENkjcT6kJBvWSgJSnLUjVbAoxZS2Eilgx2M9G7qAwA2mFrmmxxpsgAAAABJRU5ErkJggg==" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/></g>
+</svg>

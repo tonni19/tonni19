@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Linkedin">
+<style>
+.beat{animation:beat 1.6s steps(1) infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes swap{0%{opacity:1}50%,100%{opacity:0}}
+.turn{opacity:0;animation:turn 9s ease-in-out 0.0s infinite}
+@keyframes turn{0%,32%,100%{opacity:0}13%,19%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs></defs>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAA30lEQVR42mNkgAIX24T/DDQEew4vYGRgYGBghFl28fp+WtrHoK/pyLDn8AJGRnpYhmwpEwOdwaiFVAcs+CR379gDZ7t6uAzjIH35/B19gpRawUi0hUvmr4KzYxLD8PLFJYWIciDeIBWXFMJJL5m/CoX/8vk7lERGloWwuCOFRvY11VNpTGIYQ0xiGPVS6fmLp3HSyBbB2DB5si001DdlOH/xNIOhvilWPrrjYPIU+RDZEEKG4nIMTXyILE+TOMSnflCVpaNNjFELSbdwz+EFjPqajnRJMHsOL2BkpHdTHwDPMIyP/6BvcgAAAABJRU5ErkJggg==" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/><g class="turn"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAfUlEQVR42mNkgILl84/8Z6AhiEy0YWSgl2UodtDDMmRLmRjoDEYtpDpgwSd549ITeILS0JNhHA1SioOUWsFIdhzi4xPrQLKDFN0yXGI0j0NCllJkoYaeDCOp8cxEiWXkJK7RsnTUQtoWbfhSI7EpdTQOh76FdG8IM9K7qQ8AriI4rnyUbeIAAAAASUVORK5CYII=" x="0" y="0" width="84" height="84" style="image-rendering:pixelated" preserveAspectRatio="none"/></g>
+</svg>
