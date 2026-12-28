@@ -18,19 +18,19 @@
 
 <table>
 <tr>
-<td width="60" align="center"><a href="https://github.com/tonni19/AppleDHD"><img src="assets/work-appledhd.svg" width="60" alt="AppleDHD"></a></td>
+<td width="88" align="center"><a href="https://github.com/tonni19/AppleDHD"><img src="assets/work-appledhd.svg" width="60" alt="AppleDHD"></a></td>
 <td><b><a href="https://github.com/tonni19/AppleDHD">AppleDHD</a></b><br>A hand-drawn planner made with ADHD in mind, for the web, Windows and Android. <a href="https://appledhd.vercel.app">Live</a></td>
 </tr>
 <tr>
-<td width="60" align="center"><a href="https://github.com/tonni19/memory-preview-ambiguity"><img src="assets/work-memory.svg" width="60" alt="What a Memory Preview Cannot Tell You"></a></td>
+<td width="88" align="center"><a href="https://github.com/tonni19/memory-preview-ambiguity"><img src="assets/work-memory.svg" width="60" alt="What a Memory Preview Cannot Tell You"></a></td>
 <td><b><a href="https://github.com/tonni19/memory-preview-ambiguity">What a Memory Preview Cannot Tell You</a></b><br>Research on AI memory permissions, with Nafis Fuad Shahid: what a preview leaves unclear, and which follow-up requests resolve it. <a href="https://arxiv.org/abs/2611.17874">arXiv</a></td>
 </tr>
 <tr>
-<td width="60" align="center"><a href="https://github.com/team-anomaly-ai/shetu-congress"><img src="assets/work-shetu.svg" width="60" alt="Shetu"></a></td>
+<td width="88" align="center"><a href="https://github.com/team-anomaly-ai/shetu-congress"><img src="assets/work-shetu.svg" width="60" alt="Shetu"></a></td>
 <td><b><a href="https://github.com/team-anomaly-ai/shetu-congress">Shetu</a></b><br>Keeps a job safe while its owner is on leave: AI proposes, rules check, people decide. I worked on the frontend and UI/UX with Team Anomaly. Finalist, International AI Builders Congress 2026. <a href="https://shetu-congress.vercel.app">Live</a></td>
 </tr>
 <tr>
-<td width="60" align="center"><a href="https://github.com/SpicyFalcon619/nestly-core"><img src="assets/work-nestly.svg" width="60" alt="Nestly"></a></td>
+<td width="88" align="center"><a href="https://github.com/SpicyFalcon619/nestly-core"><img src="assets/work-nestly.svg" width="60" alt="Nestly"></a></td>
 <td><b><a href="https://github.com/SpicyFalcon619/nestly-core">Nestly</a></b><br>Student housing near Dhaka campuses, with flatmate matching and every bill shown up front. Built in a team of four. <a href="https://nestly-core.vercel.app">Live</a></td>
 </tr>
 </table>
