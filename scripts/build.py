@@ -248,6 +248,36 @@ CAVE = ["#0d1117", "#17142f", "#2c1f56", "#54308a", "#a24bb0"]
 
 # The kid in the header. Left half, mirrored. H hair, S skin, E closed eyes, C blush,
 # M mouth, B sweater, P stripes, A Q sleeves, D shorts, O boots.
+# The cat after a fall, and the friend who helps it up.
+LIE = """
+..................W..W..
+..................WWWW..
+.................WWWWWW.
+W................WKKWKK.
+WW...WWWWWWWWWW..WWWWWW.
+.WWWWWWWWWWWWWWWWWWWWW..
+..WWWWWWWWWWWWWWWWWWWW..
+WWWW..WWWWWWWWWWW...WWWW"""
+MONSTER_KID = """
+.....D...D........
+.....DD..DDYYY....
+..D...DDDYYYYYY...
+..DD.DYYYYYYYYYY..
+...DDYYYYYYYYYYY..
+....YYYYWWYYYWWY..
+.DDDYYYYWKYYYWKY..
+..DDYYYYWKYYYWKY..
+....YYYYYYYYYYYYY.
+....YYYKYYYYYYYKY.
+.....YYYKWKWKWKY..
+......YYYYYYYYY...
+.....RRRRRRRRR....
+Y....OOOOOOOOOO...
+YY...RRRRRRRRRR...
+.YYYYOOOOOOOOOO..."""
+KID_LEGS = ["\n.....YY....YY.....\n.....YYY...YYY....", "\n.......YYYY.......\n.......YYYYY......"]
+KID_INK = dict(Y="#cdb054", D="#96663c", W=INK, K=GREYS[0], R="#8f4a4a", O="#c48d4c")
+
 KID = """
 ...HHHHH
 .HHHHHHH
@@ -891,7 +921,27 @@ def stats(title, body, langs, days):
     return svg(w, h, label, out, lines=False)
 
 
+SPEED, ENTER, LEAVE = 1560 / 36, -680, 800   # the cat's usual pace, and where it comes in and goes out
+FALLS = [-330, 60, 450]                      # where it trips; Monster Kid runs in for the first and stays
+
+
+def plan():
+    """For each fall: when it happens, when the nudge starts, and when the walk goes on."""
+    t, x, out = 0, ENTER, []
+    for i, stop in enumerate(FALLS):
+        t += (stop - x) / SPEED
+        nudge = t + (3.6 if i == 0 else 1.6)
+        out.append((stop, t, nudge, nudge + 3.1))
+        t, x = nudge + 3.1, stop
+    return out, t + .3 + (LEAVE - x) / SPEED
+
+
+PLAN, LOOP = plan()
+START = PLAN[0][1] - 2   # the picture opens two seconds before the first fall
+
+
 def activity(days):
+    """The year's contributions. A cat follows a heart along the top, trips, and Monster Kid helps it up."""
     w, h, pitch, size, top = 1280, 270, 23, 19, 92
     first = datetime.date.fromisoformat(next(iter(days)))
     lead = (first.weekday() + 1) % 7
@@ -903,23 +953,71 @@ def activity(days):
         paths[level] = paths.get(level, "") + f"M{left + c * pitch} {top + r * pitch}h{size}v{size}h-{size}z"
     shades = ["#1a1f26", "#4a5159", "#7d858c", "#b4bbc0", INK]
     grid = "".join(f'<path fill="{shades[k]}" d="{d}"/>' for k, d in paths.items())
-    legs = "".join(f'<g class="leg{i}">{pixels(g, 4, 0, 44)}</g>' for i, g in enumerate(LEGS))
-    cat = pixels(WALK_TOP, 4, K=GREYS[0]) + legs
-    heart = f'<g class="hop">{pixels(HEART, 3, 160, 14, W=RED)}</g>'
-    beam = f'<rect x="-30" y="{top - 34}" width="230" height="157" fill="url(#beam)" opacity=".2"/>'
-    body = f'{grid}<g mask="url(#ends)"><g class="walk"><g transform="translate(560 34)">{beam}{cat}{heart}</g></g></g>'
-    css = '''.walk{animation:walk 36s linear -18s infinite}
-.leg0{animation:swap .56s steps(1) infinite}
-.leg1{opacity:0;animation:swap .56s steps(1) -.28s infinite}
-.hop{animation:hop 1.12s ease-in-out infinite}
-@keyframes walk{from{transform:translateX(-780px)}to{transform:translateX(780px)}}
-@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-10px)}}
-'''
     defs = ('<linearGradient id="beam"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/>'
             '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="g"><stop offset="0" stop-color="#000"/>'
             '<stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
             f'<mask id="ends"><rect width="{w}" height="{h}" fill="url(#g)"/></mask>')
-    return svg(w, h, f"{sum(c for c, _ in days.values())} contributions in the last year, with a cat walking along the graph", body, css, defs, lines=False)
+    r, K = Reel(LOOP), GREYS[0]
+    move = lambda x, y=0: f"transform:translate({x:g}px,{y}px)"
+    pose = lambda art, spans, at="": f'<g class="{r.show(*spans)}" opacity="0"><g transform="{at}">{art}</g></g>'
+    falls = lambda a, z: [(f + a, f + z) for _, f, n, go in PLAN]     # seconds after each fall
+    nudges = lambda *pairs: [(n + a, n + z) for _, f, n, go in PLAN for a, z in pairs]   # after each nudge begins
+    starts, stops = [0] + [go for *_, go in PLAN], [f for _, f, _, _ in PLAN] + [LOOP]
+
+    # the cat
+    path, ahead, bounce, dash = [(0, move(ENTER))], [(0, move(0))], [(0, move(0))], [(0, move(0))]
+    for x, f, n, go in PLAN:
+        path += [(f, move(x)), (go, move(x))]
+        ahead += [(f, move(0)), (f + 1.2, move(70)), (n + 1.5, move(70)), (n + 2.7, move(0))]
+        bounce += [(f + .5, move(0, -8)), (f + .62, move(0, -3)), (f + .72, move(0))]
+    path += [(LOOP, move(FALLS[-1] + (LOOP - PLAN[-1][3]) * SPEED))]
+    legs = "".join(f'<g class="leg{i}">{pixels(g, 4, 0, 44)}</g>' for i, g in enumerate(LEGS))
+    top = pixels(WALK_TOP, 4, K=K)
+    still, trip = (top + pixels(LEGS[i], 4, 0, 44) for i in (0, 1))
+    lie = pixels(LIE, 4, 0, 20, K=K)
+    flat = sorted([(f + .5, n + .25) for _, f, n, _ in PLAN] + nudges((.65, 1)))
+    cat = (f'<g class="{r.show(*zip(starts, stops))}">{top}{legs}</g>'
+           + pose(trip, falls(0, .22), "rotate(13 78 52)") + pose(trip, falls(.22, .5), "translate(6 4) rotate(27 78 52)")
+           + f'<g class="{r.add(bounce)}">{pose(lie, flat)}</g>'
+           + pose(top, nudges((.25, .65), (1, 1.35)), "translate(0 8)") + pose(still, nudges((1.35, 3.1))))
+    puff = ""
+    for x, y, dx in ((-6, 44, -16), (4, 38, -8), (88, 38, 8), (98, 44, 16)):
+        go = r.add([(0, move(0))] + [k for a, z in falls(.5, 1.1) for k in ((a, move(0)), (z, move(dx, -8)), (z + .01, move(0)))], smooth=True)
+        puff += f'<rect class="{go}" x="{x}" y="{y}" width="4" height="4" fill="#98a0a6"/>'
+    dust = pose(puff, falls(.5, 1.1))
+    heart = f'<g class="{r.add(ahead, smooth=True)}"><g class="hop">{pixels(HEART, 3, 160, 14, W=RED)}</g></g>'
+    beam = '<rect x="-30" y="58" width="230" height="157" fill="url(#beam)" opacity=".2"/>'
+
+    # Monster Kid
+    first = PLAN[0][1]
+    run, hops, feet_on, feet_off = [(0, move(FALLS[0] - 270)), (first + 1, move(FALLS[0] - 270))], [(0, move(0))], [], [first + 1]
+    for i, (x, f, n, go) in enumerate(PLAN):
+        here_at = f + (2.7 if i == 0 else .3)
+        run += [(here_at, move(x)), (go + .3, move(x))]
+        feet_on.append((feet_off[-1], here_at))
+        feet_off.append(go + .3)
+        for h in (here_at + .15, n + 1.7, n + 2.1, n + 2.5):
+            hops += [(h, move(0, -4)), (h + .1, move(0, -6)), (h + .2, move(0, -4)), (h + .3, move(0))]
+    run += [(LOOP, move(LEAVE))]
+    feet_on.append((feet_off[-1], LOOP))
+    body = pixels(MONSTER_KID, 4, **KID_INK)
+    feet = pixels(KID_LEGS[0], 4, 0, 64, **KID_INK)
+    steps = "".join(f'<g class="kid{i}">{pixels(g, 4, 0, 64, **KID_INK)}</g>' for i, g in enumerate(KID_LEGS))
+    waits = sorted([(a, n) for (_, a), (_, _, n, _) in zip(feet_on, PLAN)] + nudges((1.45, 3.4)))
+    kid = (pose(body + steps, feet_on) + pose(body + feet, waits) + pose(feet, nudges((0, 1.45)))
+           + pose(body, nudges((0, .25), (.65, 1)), "rotate(8 48 72)") + pose(body, nudges((.25, .65), (1, 1.45)), "rotate(17 48 72)"))
+    art = (f'{grid}<g mask="url(#ends)" class="scene"><g class="{r.add(path, smooth=True)}"><g transform="translate(560 34)">{beam}{cat}{dust}{heart}</g></g>'
+           f'<g class="{r.add(run, smooth=True)}"><g transform="translate(494 14)"><g class="{r.add(hops)}">{kid}</g></g></g></g>')
+    css = f'''.leg0{{animation:swap .56s steps(1) infinite}}
+.leg1{{opacity:0;animation:swap .56s steps(1) -.28s infinite}}
+.kid0{{animation:swap .3s steps(1) infinite}}
+.kid1{{opacity:0;animation:swap .3s steps(1) -.15s infinite}}
+.hop{{animation:hop 1.12s ease-in-out infinite}}
+@keyframes hop{{0%,100%{{transform:none}}50%{{transform:translateY(-10px)}}}}
+{"".join(r.css)}.scene [class^="k"]:not([class^="kid"]){{animation-delay:-{START:.2f}s}}
+'''
+    total = sum(c for c, _ in days.values())
+    return svg(w, h, f"{total} contributions in the last year, with a cat that trips as it walks along the graph and Monster Kid helping it up", art, css, defs, lines=False)
 
 
 def avatar():
