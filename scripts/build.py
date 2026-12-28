@@ -996,8 +996,8 @@ def activity(days):
         run += [(here_at, move(x)), (go + .3, move(x))]
         feet_on.append((feet_off[-1], here_at))
         feet_off.append(go + .3)
-        for h in (here_at + .15, n + 1.7, n + 2.1, n + 2.5):
-            hops += [(h, move(0, -4)), (h + .1, move(0, -6)), (h + .2, move(0, -4)), (h + .3, move(0))]
+        for leap in (here_at + .15, n + 1.7, n + 2.1, n + 2.5):
+            hops += [(leap, move(0, -4)), (leap + .1, move(0, -6)), (leap + .2, move(0, -4)), (leap + .3, move(0))]
     run += [(LOOP, move(LEAVE))]
     feet_on.append((feet_off[-1], LOOP))
     body = pixels(MONSTER_KID, 4, **KID_INK)
