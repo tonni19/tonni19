@@ -3,9 +3,9 @@
 <p align="center"><img src="assets/flowey.svg" width="662" alt="It's a beautiful day to make something strange. Art, code, games, research, and everything in between. The story continues..."></p>
 
 <p align="center">
-<a href="https://www.linkedin.com/in/sadiatonni/"><img src="assets/link-linkedin.svg" width="44" alt="LinkedIn"></a>&nbsp;&nbsp;
-<a href="mailto:sadiatonni1916@gmail.com"><img src="assets/link-email.svg" width="44" alt="Email"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/732848603856633877"><img src="assets/link-discord.svg" width="44" alt="Discord"></a>
+<a href="https://www.linkedin.com/in/sadiatonni/"><img src="assets/social-linkedin.svg" width="44" alt="LinkedIn"></a>&nbsp;&nbsp;
+<a href="mailto:sadiatonni1916@gmail.com"><img src="assets/social-email.svg" width="44" alt="Email"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/732848603856633877"><img src="assets/social-discord.svg" width="44" alt="Discord"></a>
 </p>
 
 <img src="assets/waves.svg" width="100%" alt="">
