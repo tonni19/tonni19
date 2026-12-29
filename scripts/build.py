@@ -924,12 +924,12 @@ def printed(text, file, size, px, x, y, fill):
 
 def about():
     """Flowey tells the first lines of the story."""
-    w, h, left, top = 1460, 200, 168, 26
+    w, h, left, top = 1461, 200, 168, 26
     roman, italic = FONT_FILES[2:]
-    flower = pixels(FLOWEY, 3, 6, top, W="#f3f0f8", Y="#ecc94b", G="#62b345")
-    shut = "".join(f'<rect x="{5 + x * 3}" y="{top + 26}" width="8" height="14" fill="#f3f0f8"/><rect x="{6 + x * 3}" y="{top + 33}" width="6" height="3" fill="{GREYS[0]}"/>' for x in (17, 22))
-    lines = "".join(printed(line, roman, 18, 3, left, 12 + i * 62, "#eadfc4") for i, line in enumerate(ABOUT))
-    end = printed(ABOUT_END, italic, 16, 3, left, 142, "#b39a5c")
+    flower = pixels(FLOWEY, 3, 6, top, W=BONE, Y="#cdb054", G="#5a9447")
+    shut = "".join(f'<rect x="{5 + x * 3}" y="{top + 26}" width="8" height="14" fill="{BONE}"/><rect x="{6 + x * 3}" y="{top + 33}" width="6" height="3" fill="{GREYS[0]}"/>' for x in (17, 22))
+    lines = "".join(printed(line, roman, 18, 3, left, 12 + i * 62, "#cbc1a8") for i, line in enumerate(ABOUT))
+    end = printed(ABOUT_END, italic, 16, 3, left, 142, "#9a8450")
     css = (".rest{animation:rest 6s ease-in-out infinite}\n@keyframes rest{0%,100%{opacity:1}50%{opacity:.4}}\n"
            ".shut{opacity:0;animation:shut 5s steps(1) infinite}\n@keyframes shut{0%,100%{opacity:0}94%{opacity:1}97%{opacity:0}}\n")
     return svg(w, h, " ".join([*ABOUT, ABOUT_END]), f'{flower}<g class="shut" shape-rendering="crispEdges">{shut}</g>{lines}<g class="rest">{end}</g>', css, lines=False)
@@ -1141,7 +1141,7 @@ def main():
         list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for row in TOOLS for n, *_ in row]))
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES[:2])
     langs, days = numbers()
-    pictures = {"flowey": about(), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
+    pictures = {"flowey-tells": about(), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
                 "cat-and-kid": activity(days), "battle": battle(title, body), **{f"social-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
