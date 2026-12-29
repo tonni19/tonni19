@@ -1005,7 +1005,8 @@ def stats(title, body, langs, days):
 
 
 SPEED, ENTER, LEAVE = 1560 / 36, -680, 800   # the cat's usual pace, and where it comes in and goes out
-FALLS = [-330, 60, 450]                      # where it trips; Monster Kid runs in for the first and stays
+HOME, RUN = -600, 330                        # where Monster Kid waits, out of sight, and how fast he runs
+FALLS = [-330, 60, 450]                      # where it trips; Monster Kid runs in every time
 
 
 def plan():
@@ -1013,14 +1014,14 @@ def plan():
     t, x, out = 0, ENTER, []
     for i, stop in enumerate(FALLS):
         t += (stop - x) / SPEED
-        nudge = t + (3.6 if i == 0 else 1.6)
+        nudge = t + .8 + max(1.9, (stop - HOME) / RUN) + .9   # he notices, runs over and takes a breath
         out.append((stop, t, nudge, nudge + 3.1))
         t, x = nudge + 3.1, stop
     return out, t + .3 + (LEAVE - x) / SPEED
 
 
 PLAN, LOOP = plan()
-START = PLAN[0][1] - 2   # the picture opens two seconds before the first fall
+START = PLAN[0][1] - 5   # the picture opens five seconds before the first fall
 
 
 def activity(days):
@@ -1072,25 +1073,32 @@ def activity(days):
     beam = '<rect x="-30" y="58" width="230" height="157" fill="url(#beam)" opacity=".2"/>'
 
     # Monster Kid
-    first = PLAN[0][1]
-    run, hops, feet_on, feet_off = [(0, move(FALLS[0] - 270)), (first + 1, move(FALLS[0] - 270))], [(0, move(0))], [], [first + 1]
+    run, hops, flip, feet_on, waits = [(0, move(HOME))], [(0, move(0))], [(0, "transform:none")], [], nudges((1.45, 3.4))
     for i, (x, f, n, go) in enumerate(PLAN):
-        here_at = f + (2.7 if i == 0 else .3)
-        run += [(here_at, move(x)), (go + .3, move(x))]
-        feet_on.append((feet_off[-1], here_at))
-        feet_off.append(go + .3)
+        here_at, off = n - .9, go + .3
+        run += [(f + .8, move(HOME)), (here_at, move(x)), (off, move(x))]
+        waits.append((here_at, n))
         for leap in (here_at + .15, n + 1.7, n + 2.1, n + 2.5):
             hops += [(leap, move(0, -4)), (leap + .1, move(0, -6)), (leap + .2, move(0, -4)), (leap + .3, move(0))]
-    run += [(LOOP, move(LEAVE))]
-    feet_on.append((feet_off[-1], LOOP))
+        if i + 1 < len(PLAN):  # he keeps the cat company for a bit, then turns round and runs home
+            turn = off + 2.4
+            far = x + (turn - off) * SPEED
+            home = turn + (far - HOME) / RUN
+            assert home < PLAN[i + 1][1] + .8
+            run += [(turn, move(far)), (home, move(HOME))]
+            flip += [(turn, "transform:translateX(72px) scaleX(-1)"), (home, "transform:none")]
+        else:
+            home = LOOP
+            run += [(LOOP, move(LEAVE))]
+        feet_on += [(f + .8, here_at), (off, home)]
+    waits.sort()
     body = pixels(MONSTER_KID, 4, **KID_INK)
     feet = pixels(KID_LEGS[0], 4, 0, 64, **KID_INK)
     steps = "".join(f'<g class="kid{i}">{pixels(g, 4, 0, 64, **KID_INK)}</g>' for i, g in enumerate(KID_LEGS))
-    waits = sorted([(a, n) for (_, a), (_, _, n, _) in zip(feet_on, PLAN)] + nudges((1.45, 3.4)))
     kid = (pose(body + steps, feet_on) + pose(body + feet, waits) + pose(feet, nudges((0, 1.45)))
            + pose(body, nudges((0, .25), (.65, 1)), "rotate(8 48 72)") + pose(body, nudges((.25, .65), (1, 1.45)), "rotate(17 48 72)"))
     art = (f'{grid}<g mask="url(#ends)" class="scene"><g class="{r.add(path, smooth=True)}"><g transform="translate(560 34)">{beam}{cat}{dust}{heart}</g></g>'
-           f'<g class="{r.add(run, smooth=True)}"><g transform="translate(494 14)"><g class="{r.add(hops)}">{kid}</g></g></g></g>')
+           f'<g class="{r.add(run, smooth=True)}"><g transform="translate(494 14)"><g class="{r.add(hops)}"><g class="{r.add(flip)}">{kid}</g></g></g></g></g>')
     css = f'''.leg0{{animation:swap .56s steps(1) infinite}}
 .leg1{{opacity:0;animation:swap .56s steps(1) -.28s infinite}}
 .kid0{{animation:swap .3s steps(1) infinite}}
@@ -1134,7 +1142,7 @@ def main():
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES[:2])
     langs, days = numbers()
     pictures = {"flowey": about(), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
-                "cat-walk": activity(days), "battle": battle(title, body), **{f"social-{n}": link(n, i) for i, n in enumerate(LINKS)},
+                "cat-and-kid": activity(days), "battle": battle(title, body), **{f"social-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
     for name, text in pictures.items():
