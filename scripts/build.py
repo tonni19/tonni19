@@ -281,10 +281,10 @@ KID_LEGS = ["\n.....YY....YY.....\n.....YYY...YYY....", "\n.......YYYY.......\n.
 KID_INK = dict(Y="#cdb054", D="#96663c", W=INK, K=GREYS[0], R="#8f4a4a", O="#c48d4c")
 
 KID = """
-...HHHHH
+....HHHH
+..HHHHHH
 .HHHHHHH
 .HHHHHHH
-HHHHHHHH
 HHHHHHHH
 HHHHSHHH
 HHSSSHSH
@@ -298,18 +298,13 @@ HHSCSSSM
 ....BBBB
 ...ABBBB
 ...QPPPP
-...QPPPP
 ...ABBBB
-...ABBBB
-...QPPPP
 ...QPPPP
 ...ABBBB
 ...SBBBB
 ....DDDD
 ....DDDD
 ....DDD.
-....DD..
-....SS..
 ....SS..
 ....OO..
 ...OOO.."""
@@ -495,8 +490,10 @@ def header():
 
     Drawn on one pixel grid and enlarged at the end. The background is see-through.
     """
-    w, h, mid, loop = 240, 180, 120, 18
-    glass, box = (82, 5, 157, 64), (4, 136, 235, 175)
+    w, h, mid, loop = 240, 152, 120, 18
+    # Sizes follow the game: the mirror is 2.7 heads wide, 1.4 high, and ends just below the top of the real head.
+    glass, box = (77, 5, 162, 53), (4, 108, 235, 147)
+    seen_at, stands_at, waist = 13, 43, 21
     font = ImageFont.truetype(str(fetch(FONTS + FONT_FILES[0])), 8)
     front = [r + r[::-1] for r in KID.strip("\n").split("\n")]
     # From behind: the same shape, with hair where the face was.
@@ -514,36 +511,37 @@ def header():
                         d.rectangle((2 + 2 * x - pad, 2 + 2 * y - pad, 3 + 2 * x + pad, 3 + 2 * y), fill=colours[c])
         return img
 
-    face, behind, legs = figure(front), figure(back[:24]), figure(back[24:])
+    face, behind, legs = figure(front), figure(back[:waist]), figure(back[waist:])
     # Away from the middle everything thins out into pixels, feet included.
     veil = Image.new("L", (w, h))
     for y in range(h):
         for x in range(w):
-            r = math.hypot((x - mid) / 48, (y - 54) / 84)
+            r = math.hypot((x - mid) / 56, (y - 42) / 74)
             veil.putpixel((x, y), int(255 * max(0, min(1, (1.08 - r) / .42))))
     veil = dither(veil, ramp=["#000000", "#404040", "#808080", "#c0c0c0", "#ffffff"]).convert("L")
 
     def draw(sunk, seen, typed):
         img = Image.new("RGBA", (w, h))
         d = ImageDraw.Draw(img)
-        d.rectangle(glass, fill="#131a26", outline="#7d6ba6")
+        left, top, right, bottom = glass
+        d.rectangle(glass, fill="#211d33", outline="#7d6ba6")
+        d.rectangle((left + 3, top + 3, right - 3, bottom - 3), fill="#131a26", outline="#544a78")
+        for i, y in enumerate(range(top + 9, bottom - 4, 6)):  # the wooden wall behind you, seen in the glass
+            d.line((left + 4, y, right - 4, y), fill="#222d40")
+            d.line((left + 14 + i * 29 % 60, y + 1, left + 14 + i * 29 % 60, min(y + 5, bottom - 4)), fill="#222d40")
         mirrored = Image.new("RGBA", (w, h))
-        mirrored.paste(face, (mid - 18, 12 + sunk), face)
+        mirrored.paste(face, (mid - 18, seen_at + sunk), face)
         mirrored.putalpha(mirrored.getchannel("A").point(lambda v: int(v * seen)))
-        mirrored.paste((0, 0, 0, 0), (0, glass[3], w, h))
+        mirrored.paste((0, 0, 0, 0), (0, bottom - 3, w, h))
         img.alpha_composite(mirrored)
-        for y, row in enumerate([".WW..WW.", "WWWWWWWW", "WWWWWWWW", ".WWWWWW.", "..WWWW..", "...WW..."]):  # even, so it centres
-            for x, c in enumerate(row):
-                if c == "W":
-                    img.putpixel((mid - 4 + x, 48 + sunk + y), (*bytes.fromhex(RED[1:]), 255))
-        img.alpha_composite(legs, (mid - 18, 60 + 48))
-        img.alpha_composite(behind, (mid - 18, 60 + sunk))
+        img.alpha_composite(legs, (mid - 18, stands_at + 2 * waist))
+        img.alpha_composite(behind, (mid - 18, stands_at + sunk))
         img.putalpha(ImageChops.multiply(img.getchannel("A"), veil))
         d = ImageDraw.Draw(img)
         d.fontmode = "1"
         d.rectangle(box, fill=GREYS[0], outline=HAZE)
-        d.text((14, 146), SAYS[0][:typed[0]], font=font, fill=BONE)
-        d.text((30, 160), SAYS[1][:typed[1]], font=font, fill=BONE)
+        d.text((14, box[1] + 10), SAYS[0][:typed[0]], font=font, fill=BONE)
+        d.text((30, box[1] + 24), SAYS[1][:typed[1]], font=font, fill=BONE)
         return img
 
     def state(t):
@@ -1071,7 +1069,7 @@ def main():
         (OUT / f"{name}.svg").write_text(text, "utf-8")
     still, frames, timing = header()
     # An animated PNG. Anything that cannot play it shows the finished still instead.
-    save_animation(OUT / "header.png", still, frames, timing, 4)
+    save_animation(OUT / "mirror.png", still, frames, timing, 4)
     avatar().save(ROOT / "profile-picture.png", optimize=True)
     for f in sorted(OUT.iterdir()):
         print(f"{f.stat().st_size // 1024:>5} KB  {f.name}")

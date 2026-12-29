@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/header.png" width="360" alt="Despite everything, it's still you."></p>
+<p align="center"><img src="assets/mirror.png" width="360" alt="Despite everything, it's still you."></p>
 
 <p align="center"><img src="assets/about-me.svg" width="540" alt="It's a beautiful day to make something strange. Art, code, games, research, and everything in between. The story continues..."></p>
 
