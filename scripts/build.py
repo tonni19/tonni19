@@ -811,17 +811,22 @@ def frame(n, edge, fill=None):
     return img
 
 
+# Borrowed from the monsters in Selected work: Undyne, Alphys and Toriel.
+LINK_COLOURS = {"linkedin": "#5f93b8", "email": "#cdb054", "discord": "#8a6cb8"}
+
+
 def link(name, turn):
     """One social icon on a small tile. The three light up one after another."""
     rows, n, px = LINKS[name].strip("\n").split("\n"), 28, 3
     w, h = len(rows[0]), len(rows)
-    img, light = frame(n, "#443d60", "#15141f"), frame(n, "#a79fc4")
-    tones, x0, y0 = shade("#b9b3c9", w, h), (n - w) // 2, (n - h) // 2
+    img, light = frame(n, "#443d60", "#15141f"), frame(n, LINK_COLOURS[name])
+    lit = mix(LINK_COLOURS[name], BONE, .45)
+    tones, x0, y0 = shade(LINK_COLOURS[name], w, h), (n - w) // 2, (n - h) // 2
     for y, row in enumerate(rows):
         for x, c in enumerate(row):
             if c == "W":
                 img.putpixel((x + x0, y + y0), (*tones.getpixel((x, y)), 255))
-                light.putpixel((x + x0, y + y0), (*bytes.fromhex(BONE[1:]), 255))
+                light.putpixel((x + x0, y + y0), (*bytes.fromhex(lit[1:]), 255))
     css = (f".turn{{opacity:0;animation:turn 9s ease-in-out {turn * 1.2}s infinite}}\n"
            "@keyframes turn{0%,32%,100%{opacity:0}13%,19%{opacity:1}}\n")
     return svg(n * px, n * px, name.title(), tag(img, 0, 0, px) + f'<g class="turn">{tag(light, 0, 0, px)}</g>', css, lines=False, ground=False)
