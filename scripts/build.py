@@ -244,6 +244,8 @@ WWW..WWWWKWWK
 TITLES = {"work": "Selected work", "tools": "Tools", "activity": "Activity"}
 
 NEON = {"pink": "#a8658c", "cyan": "#6a93ad", "yellow": "#b89a62", "violet": "#7d74ab"}
+# Waterfall: the colours of the activity section, from left to right.
+WATERFALL = ["#4a6fb8", "#3f93b8", "#45b4b0"]
 CAVE = ["#0d1117", "#17142f", "#2c1f56", "#54308a", "#a24bb0"]
 
 # The kid in the header. Left half, mirrored. H hair, S skin, E closed eyes, C blush,
@@ -428,6 +430,17 @@ def shade(colour, w, h):
             v = 2.3 * (1 - y / (h - 1)) - .15
             img.putpixel((x, y), tones[max(0, min(2, int(v + (BAYER[y % 4][x % 4] + .5) / 16)))])
     return img
+
+
+def mix(a, b, k):
+    return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(bytes.fromhex(a[1:]), bytes.fromhex(b[1:])))
+
+
+def water(at, level=3):
+    """Waterfall's colour at a point from 0 to 1, from an empty day (0) to the busiest (4)."""
+    i = min(int(at * (len(WATERFALL) - 1)), len(WATERFALL) - 2)
+    colour = mix(WATERFALL[i], WATERFALL[i + 1], at * (len(WATERFALL) - 1) - i)
+    return mix(colour, INK, .5) if level == 4 else mix(GREYS[0], colour, (.15, .42, .7, 1)[level])
 
 
 def svg(w, h, label, body, css="", defs="", lines=True, ground=True):
@@ -916,7 +929,7 @@ def stats(title, body, langs, days):
     for i, (name, pct) in enumerate(top):
         x, y = 90 + i // 3 * 580, 250 + i % 3 * 72
         out += body(name, 40, x, y) + body(f"{pct:.0f}%", 40, x + 520, y, SOFT, "end")
-        out += f'<rect x="{x}" y="{y + 12}" width="520" height="10" fill="{LINE}"/><rect x="{x}" y="{y + 12}" width="{5.2 * pct:.1f}" height="10" fill="{INK}"/>'
+        out += f'<rect x="{x}" y="{y + 12}" width="520" height="10" fill="{LINE}"/><rect x="{x}" y="{y + 12}" width="{5.2 * pct:.1f}" height="10" fill="{water((0, .25, .5, .75, .88, 1)[i])}"/>'
     label = ", ".join(f"{v} {n}" for v, n in trio) + ". " + ", ".join(f"{n} {p:.0f}%" for n, p in top)
     return svg(w, h, label, out, lines=False)
 
@@ -950,9 +963,9 @@ def activity(days):
     paths = {}
     for i, (_, level) in enumerate(days.values()):
         c, r = divmod(i + lead, 7)
-        paths[level] = paths.get(level, "") + f"M{left + c * pitch} {top + r * pitch}h{size}v{size}h-{size}z"
-    shades = ["#1a1f26", "#4a5159", "#7d858c", "#b4bbc0", INK]
-    grid = "".join(f'<path fill="{shades[k]}" d="{d}"/>' for k, d in paths.items())
+        colour = water(c / (weeks - 1), level)
+        paths[colour] = paths.get(colour, "") + f"M{left + c * pitch} {top + r * pitch}h{size}v{size}h-{size}z"
+    grid = "".join(f'<path fill="{colour}" d="{d}"/>' for colour, d in paths.items())
     defs = ('<linearGradient id="beam"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/>'
             '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="g"><stop offset="0" stop-color="#000"/>'
             '<stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
