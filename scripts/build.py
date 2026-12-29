@@ -35,7 +35,7 @@ ABOUT = ["It's a beautiful day to make something strange.", "Art, code, games, r
 ABOUT_END = "[ The story continues... ]"
 SAYS = ["* Despite everything, it's", "still you."]
 FONTS = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
-FONT_FILES = ["pressstart2p/PressStart2P-Regular.ttf", "vt323/VT323-Regular.ttf"]
+FONT_FILES = ["pressstart2p/PressStart2P-Regular.ttf", "vt323/VT323-Regular.ttf", "imfellenglish/IMFeENrm28P.ttf", "imfellenglish/IMFeENit28P.ttf"]
 LOGOS = "https://cdn.jsdelivr.net/npm/simple-icons@15/icons/"
 
 # GitHub's own dark background first, so the pictures melt into the page.
@@ -856,11 +856,78 @@ def heading(text, title):
     return svg(480, 40, text, title(text, 20, 240, 30, NEON["violet"], "middle") + f'<g fill="{NEON["violet"]}" shape-rendering="crispEdges">{dots}</g>', lines=False, ground=False)
 
 
-def about(body):
-    lines = "".join(body(line, 48, 540, 44 + i * 56, BONE, "middle") for i, line in enumerate(ABOUT))
-    end = f'<g class="rest">{body(ABOUT_END, 40, 540, 170, SHADE, "middle")}</g>'
-    css = ".rest{animation:rest 6s ease-in-out infinite}\n@keyframes rest{0%,100%{opacity:1}50%{opacity:.4}}\n"
-    return svg(1080, 196, " ".join([*ABOUT, ABOUT_END]), lines + end, css, lines=False)
+FLOWEY = """
+.
+.............YYYYY......YYY
+..........YY...YYYYYY.YYYY..YYY
+.........YYYYY.............YYYYY
+........YYYYY..............YYYYYY
+.........YY......WWWWWWW.....YYY
+..............WWWWWWWWWWWW
+....YYYYY....WWWWWWWWWWWWWWW....YYYYY
+...YYYYYY...WWWWWWWWWWWWWWWWW...YYYYYY
+..YYYYYYY..WWWWWW..WWW..WWWWWW..YYYYYYY
+.YYY.......WWWWWW..WWW..WWWWWWW......YYY
+.YYYYYYY...WWWWWW..WWW..WWWWWWW..YYYYYYY
+.YYYYYYYY..WWWWWW..WWW..WWWWWWW.YYYYYYYY
+...YYYYYY..WWW.WWWWWWWWWWW.WWWW.YYYYYY
+....YYYYYY..WWW...........WWWW..YYYYY
+.....YYYYY..WWWW.WWWWWWW.WWWWW.YYYYY
+.............WWWW.......WWWWW
+..........Y...WWWWWWWWWWWWWW
+........YYY....WWWWWWWWWWWW....YY
+.......YYYY......WWWWWWWW......YYY
+......YYYY.YY................YY.YYY
+......YYY.YYYYYY..........YYYYYY.YY
+......YYY.YYYYYYYYYYY.YYYYYYYYYY.YY
+......YYYYYYYYYYYY......YYYYYYYYYYY
+........YYYYY...............YYYYY
+..................GG
+.................GGGG
+.................GGGG
+................GGGG
+................GGG
+................GGG
+.................GGG
+.................GGGG
+..................GGGG
+..................GGGG
+...................GGGG
+....................GGG
+....................GGGG
+...................GGGGG
+..............G...GGGGGG...G
+..............G..GGGGGGG...G
+...............G..GGGGGG..G
+................G........G
+.................GGGGGGGG"""
+
+
+def printed(text, file, size, px, x, y, fill):
+    """Old book type, set in whole pixels like everything else here, with even gaps between the words."""
+    font = ImageFont.truetype(str(fetch(FONTS + file)), size)
+    img, at = Image.new("1", (600, size + 10)), 1
+    d = ImageDraw.Draw(img)
+    d.fontmode = "1"
+    for word in text.split(" "):
+        d.text((at, 1), word, font=font, fill=1)
+        at = d.textbbox((at, 1), word, font=font)[2] + size // 3
+    grid = "\n".join("".join("W" if img.getpixel((i, j)) else "." for i in range(at)) for j in range(img.height))
+    # Smooth edges keep the strokes even when the picture is scaled.
+    return pixels("." + grid[1:], px, x, y, W=fill).replace(' shape-rendering="crispEdges"', "")
+
+
+def about():
+    """Flowey tells the first lines of the story."""
+    w, h, left, top = 1460, 200, 168, 26
+    roman, italic = FONT_FILES[2:]
+    flower = pixels(FLOWEY, 3, 6, top, W="#f3f0f8", Y="#ecc94b", G="#62b345")
+    shut = "".join(f'<rect x="{5 + x * 3}" y="{top + 26}" width="8" height="14" fill="#f3f0f8"/><rect x="{6 + x * 3}" y="{top + 33}" width="6" height="3" fill="{GREYS[0]}"/>' for x in (17, 22))
+    lines = "".join(printed(line, roman, 18, 3, left, 12 + i * 62, "#eadfc4") for i, line in enumerate(ABOUT))
+    end = printed(ABOUT_END, italic, 16, 3, left, 142, "#b39a5c")
+    css = (".rest{animation:rest 6s ease-in-out infinite}\n@keyframes rest{0%,100%{opacity:1}50%{opacity:.4}}\n"
+           ".shut{opacity:0;animation:shut 5s steps(1) infinite}\n@keyframes shut{0%,100%{opacity:0}94%{opacity:1}97%{opacity:0}}\n")
+    return svg(w, h, " ".join([*ABOUT, ABOUT_END]), f'{flower}<g class="shut" shape-rendering="crispEdges">{shut}</g>{lines}<g class="rest">{end}</g>', css, lines=False)
 
 
 def stack():
@@ -1059,9 +1126,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for row in TOOLS for n, *_ in row]))
-    title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES)
+    title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES[:2])
     langs, days = numbers()
-    pictures = {"about-me": about(body), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
+    pictures = {"flowey": about(), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
                 "cat-walk": activity(days), "battle": battle(title, body), **{f"link-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
