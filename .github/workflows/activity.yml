@@ -1,10 +1,10 @@
-# Redraws the two activity pictures every hour and publishes them on the
+# Redraws the two activity pictures once a day and publishes them on the
 # "activity" branch, so main keeps only hand-made changes.
 name: Activity pictures
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "23 18 * * *"  # 00:23 in Dhaka, so the finished day is counted
   push:
     branches: [main]
     paths: [scripts/build.py, .github/workflows/activity.yml]

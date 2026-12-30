@@ -4,7 +4,7 @@
     python scripts/build.py              every picture
     python scripts/build.py activity     only the two that follow the contributions
 
-The activity pictures go to live/. An hourly workflow redraws them and publishes
+The activity pictures go to live/. A daily workflow redraws them and publishes
 them on the activity branch, which the README links to. The rest go to assets/.
 
 Needs the GitHub CLI (gh), signed in, for the language numbers. Fonts and tool
