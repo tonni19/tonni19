@@ -1,0 +1,43 @@
+# Redraws the two activity pictures every hour and publishes them on the
+# "activity" branch, so main keeps only hand-made changes.
+name: Activity pictures
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths: [scripts/build.py, .github/workflows/activity.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: activity
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install pillow==13.0.0 fonttools==4.69.1
+      - run: python scripts/build.py activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish if something changed
+        run: |
+          git add --force live
+          tree=$(git write-tree --prefix=live/)
+          if git fetch --quiet --depth=1 origin activity 2>/dev/null &&
+             [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -m "Redraw the activity pictures")
+          git push --force origin "$commit:refs/heads/activity"

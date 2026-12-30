@@ -1,7 +1,11 @@
 """Builds the pictures for the profile README.
 
     pip install pillow fonttools
-    python scripts/build.py
+    python scripts/build.py              every picture
+    python scripts/build.py activity     only the two that follow the contributions
+
+The activity pictures go to live/. An hourly workflow redraws them and publishes
+them on the activity branch, which the README links to. The rest go to assets/.
 
 Needs the GitHub CLI (gh), signed in, for the language numbers. Fonts and tool
 logos are downloaded once into .cache/. Everything else is drawn here: neon
@@ -16,6 +20,7 @@ import random
 import re
 import struct
 import subprocess
+import sys
 import urllib.request
 import zlib
 from collections import Counter
@@ -29,7 +34,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE, OUT = ROOT / ".cache", ROOT / "assets"
+CACHE, OUT, LIVE = ROOT / ".cache", ROOT / "assets", ROOT / "live"
 USER, NAME = "tonni19", "TONNI"
 ABOUT = ["It's a beautiful day to make something strange.", "Art, code, games, research, and everything in between."]
 ABOUT_END = "[ The story continues... ]"
@@ -978,6 +983,8 @@ def numbers():
         if cell in cells:
             m = re.match(r"\s*(\d+)", text)
             days[cells[cell][0]] = (int(m[1]) if m else 0, cells[cell][1])
+    if not langs or len(days) < 360:   # never replace good pictures with empty ones
+        raise SystemExit(f"GitHub's answer looks wrong: {len(langs)} languages, {len(days)} days")
     return langs, dict(sorted(days.items()))
 
 
@@ -1135,14 +1142,23 @@ def avatar():
     return img
 
 
+def live():
+    LIVE.mkdir(exist_ok=True)
+    title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES[:2])
+    langs, days = numbers()
+    for name, text in {"stats": stats(title, body, langs, days), "cat-and-kid": activity(days)}.items():
+        (LIVE / f"{name}.svg").write_text(text, "utf-8", newline="\n")
+
+
 def main():
+    live()
+    if sys.argv[1:] == ["activity"]:
+        return
     OUT.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, [FONTS + f for f in FONT_FILES] + [f"{LOGOS}{n}.svg" for row in TOOLS for n, *_ in row]))
     title, body = (Face(fetch(FONTS + f)) for f in FONT_FILES[:2])
-    langs, days = numbers()
-    pictures = {"flowey-tells": about(), "waves": waves(), "stack": stack(), "stats": stats(title, body, langs, days),
-                "cat-and-kid": activity(days), "battle": battle(title, body), **{f"social-{n}": link(n, i) for i, n in enumerate(LINKS)},
+    pictures = {"flowey-tells": about(), "waves": waves(), "stack": stack(), "battle": battle(title, body), **{f"social-{n}": link(n, i) for i, n in enumerate(LINKS)},
                 **{f"work-{n}": head(n) for n in HEADS},
                 **{f"title-{n}": heading(text, title) for n, text in TITLES.items()}}
     for name, text in pictures.items():
