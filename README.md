@@ -37,8 +37,8 @@
 
 <p align="center"><img src="assets/title-activity.svg" width="320" alt="Activity"></p>
 
-<p align="center"><img src="assets/stats.svg" width="640" alt="Contributions, active days, longest streak and most used languages"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/tonni19/tonni19/activity/stats.svg" width="640" alt="Contributions, active days, longest streak and most used languages"></p>
 
-<img src="assets/cat-and-kid.svg" width="100%" alt="Contribution graph for the last year. A cat walks along it, trips, and Monster Kid helps it up">
+<img src="https://raw.githubusercontent.com/tonni19/tonni19/activity/cat-and-kid.svg" width="100%" alt="Contribution graph for the last year. A cat walks along it, trips, and Monster Kid helps it up">
 
 <p align="center"><img src="assets/battle.svg" width="640" alt="A skeleton attacks with bones and skull-shaped blasters while a heart dodges in the box. Fight, act, item, mercy."></p>
